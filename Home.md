@@ -24,3 +24,23 @@ insert into song values (105,"Suba",55000, "Melody", 203);
 insert into song values (106, "Nivetha", 35000, "Folk",203);
 insert into song values (107, "Devi", 52000, "carnatic music",206);
 insert into song values (108), "Priya", 12000, "Melody", 204);
+
+
+WHERE CLAUSE:
+SELECT * FROM song
+WHERE singer_name = 'Suba';
+SELECT singer_id, singer_name, singer_salary FROM song
+WHERE singer_salary>45000;
+SELECT singer_id,singer_name, singer_salary FROM song
+WHERE singer_salary<40000 AND genre 'Melody';
+SELECT * FROM song
+WHERE genre 'Melody' OR genre 'pop music';
+SELECT * FROM song
+WHERE genre IN ('Melody', 'pop music');
+SELECT * FROM song
+WHERE genre NOT IN ('Melody', 'Hip Hop');
+SELECT * FROM song
+WHERE singer_salary BETWEEN 35000 AND 50000
+LIMIT 2;
+SELECT * FROM song
+LIMIT 2;
