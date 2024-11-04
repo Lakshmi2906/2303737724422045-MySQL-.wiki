@@ -408,7 +408,37 @@ SELECT song.song_id,song.singer_name,song-genre, branch.br_name
 
 FROM song
 
+RIGHT JOIN branch
 
+ON song.branch_id=branch.branch_id
+
+ORDER BY song_id;
+
+SELECT song.song_id,song.singer_name,song-genre, branch.br_name
+
+FROM song
+
+LEFT JOIN branch
+
+ON song.branch_id=branch.branch_id
+
+ORDER BY song_id;
+
+SELECT song.song_id,song.singer_name, song genre, branch.br_name
+
+FROM song
+
+CROSS JOIN branch;
+
+SELECT b.br_name,COUNT(s.song_id)
+
+FROM branch as b
+
+JOIN song as s
+
+ON b.branch_id = s.branch_id
+
+GROUP BY s.branch_id;
 
 
 
@@ -453,3 +483,6 @@ WHERE salary>50000);
 SELECT * FROM song
 
 WHERE branch_id <> ALL (SELECT branch_id FROM branch WHERE br_name IN ("Chennai", "Coimbatore"));
+
+
+
