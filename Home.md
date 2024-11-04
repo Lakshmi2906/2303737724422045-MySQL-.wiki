@@ -407,3 +407,49 @@ ORDER BY s.song_id;
 SELECT song.song_id,song.singer_name,song-genre, branch.br_name
 
 FROM song
+
+
+
+
+
+
+
+WHERE:
+
+SELECT * FROM song
+
+WHERE branch_id= (SELECT branch_id
+
+FROM branch
+
+WHERE br_name="Chennai");
+
+SELECT * FROM song
+
+WHERE salary (SELECT MIN(singer_salary)
+
+FROM song);
+
+SELECT branch_id,br_name
+
+FROM branch
+
+WHERE EXISTS
+
+(SELECT * FROM song
+
+WHERE genre="Melody" AND branch.branch_id = song.branch_id);
+
+SELECT branch_id,br_name
+
+FROM branch
+
+WHERE branch_id ANY
+
+(SELECT branch_id FROM song
+
+WHERE salary>50000);
+
+SELECT * FROM song
+
+WHERE branch_id <> ALL (SELECT branch_id FROM branch WHERE br_name IN ("Chennai", "Coimbatore"));
