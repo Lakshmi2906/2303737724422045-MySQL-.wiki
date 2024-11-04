@@ -248,3 +248,39 @@ INSERT INTO song(singer_name, singer_salary) VALUES ('Ramya,1000000);
 INSERT INTO song(singer_name,singer_salary) VALUES ('Riya',10000);
 
 SELECT * FROM song;
+
+
+
+
+
+
+
+FOREIGN KEY:
+
+CREATE TABLE branch (
+
+branch_id INT PRIMARY KEY AUTO_INCREMENT,
+
+br_name VARCHAR(30) NOT NULL,
+
+addr VARCHAR(200));
+
+CREATE TABLE song (
+
+singer_id INT PRIMARY KEY AUTO_INCREMENT,
+
+singer_name VARCHAR(30) NOT NULL,
+
+genre VARCHAR(20) DEFAULT 'unassigned',
+
+singer_salary INT,
+
+branch_id int,
+
+pan VARCHAR(10) UNIQUE,
+
+CONSTRAINT FK_branchId FOREIGN KEY (branch_id) REFERENCES branch (branch_id));
+
+ALTER TABLE song
+
+DROP FOREIGN KEY FK_branchId;
