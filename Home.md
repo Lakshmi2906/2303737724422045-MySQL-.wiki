@@ -284,3 +284,22 @@ CONSTRAINT FK_branchId FOREIGN KEY (branch_id) REFERENCES branch (branch_id));
 ALTER TABLE song
 
 DROP FOREIGN KEY FK_branchId;
+
+
+
+
+
+
+INDEX:
+
+SHOW INDEX FROM song;
+
+CREATE INDEX name_index ON song (singer_name);
+
+ALTER TABLE song
+
+DROP INDEX name_index;
+
+ALTER TABLE song
+
+ADD INDEX(singer_name);
