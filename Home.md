@@ -56,3 +56,36 @@ DELETE FROM song;
 DELETE from song
 WHERE singer_id = 102;
 SELECT DISTINCT genre FROM song;
+
+
+ORDERBY:
+SELECT * FROM song
+ORDER BY singer_salary;
+SELECT* FROM song
+ORDER BY singer_salary ASC;
+
+SELECT * FROM song
+
+ORDER BY singer_salary DESC;
+
+SELECT * FROM song
+
+WHERE genre="Melody"
+
+ORDER BY genre DESC;
+
+SELECT * FROM song
+
+ORDER BY genre, singer_name;
+
+SELECT * FROM song
+
+ORDER BY (CASE genre
+
+WHEN 'Melody' THEN 1
+
+WHEN 'classical music' THEN 2
+
+WHEN 'carnatic music' THEN 3
+
+WHEN 'pop music' THEN 4 ELSE 100 END
