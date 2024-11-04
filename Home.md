@@ -1,1 +1,9 @@
-Welcome to the 2303737724422045-MySQL- wiki!
+BASIC QUERIES:
+create database music;
+drop database music;
+drop schema music;
+drop schema if exists music;
+show databases;
+show schemas;
+show tables;
+
