@@ -137,3 +137,41 @@ FROM song;
 SELECT singer_name, LEFT (genre, 4)
 
 FROM song;
+
+
+
+GROUP BY:
+
+ALTER TABLE song ADD COLUMN working_Date DATE;
+
+UPDATE song
+
+SET working_Date="2012-10-07";
+
+UPDATE song
+
+SET working_Date="2014-10-05"
+
+WHERE genre = "Melody";
+
+SELECT NOW();
+
+SELECT DATE(NOW());
+
+SELECT CURDATE();
+
+SELECT DATE_FORMAT(CURDATE(), '%d/%m/%Y');
+
+SELECT DATEDIFF(CURDATE(), '2020-01-01') DAYS;
+
+SELECT genre, FORMAT (AVG(singer_salary),) avg_sal
+
+FROM song
+
+GROUP BY genre;
+
+SELECT genre, COUNT (singer_id) count
+
+FROM song
+
+GROUP BY genre;
