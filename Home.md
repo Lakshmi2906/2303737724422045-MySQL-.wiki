@@ -227,6 +227,24 @@ ORDER BY COUNT (song_id) DESC;
 
 
 
+CONSTRAINTS:
 
+CREATE TABLE song (
 
+singer_id INT PRIMARY KEY AUTO_INCREMENT,
 
+singer_name VARCHAR(30) NOT NULL,
+
+genre VARCHAR(20) DEFAULT 'unassigned',
+
+singer_salary INT,
+
+pan VARCHAR(10) UNIQUE,
+
+CHECK (singer_salary>50000));
+
+INSERT INTO song(singer_name, singer_salary) VALUES ('Ramya,1000000);
+
+INSERT INTO song(singer_name,singer_salary) VALUES ('Riya',10000);
+
+SELECT * FROM song;
