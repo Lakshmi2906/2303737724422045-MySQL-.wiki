@@ -170,14 +170,19 @@ WHEN 'carnatic music' THEN 3
 
 WHEN 'pop music' THEN 4 ELSE 100 END
 
+![Screenshot 2024-11-04 211821](https://github.com/user-attachments/assets/2dc8b568-944e-4576-9f5d-f0b879f6c4ca)
 
 
 AGGREGATE FUNCTIONS:
 
 SELECT COUNT(*) FROM song;
 
+![Screenshot 2024-11-04 211924](https://github.com/user-attachments/assets/8fa8dfdc-b0be-464c-84af-b40e89b94b93)
+
 
 SELECT AVG(singer_salary) FROM song;
+
+![Screenshot 2024-11-04 211947](https://github.com/user-attachments/assets/46cc7552-07d8-44db-8ea0-cd9cec3eda6e)
 
 
 SELECT AVG(singer_salary)
@@ -186,6 +191,8 @@ FROM song
 
 WHERE genre="Melody";
 
+![Screenshot 2024-11-04 212016](https://github.com/user-attachments/assets/b782b6e0-a826-41ac-bebc-db205c5d85aa)
+
 
 SELECT SUM(singer_salary)
 
@@ -193,39 +200,57 @@ FROM song
 
 WHERE genre="classical music";
 
+![Screenshot 2024-11-04 212041](https://github.com/user-attachments/assets/86037be9-93c2-499f-a9a2-1af7cb0923a9)
+
 SELECT * FROM song
 
 WHERE singer_salary = (SELECT MAX(singer_salary)
 
 FROM song);
 
+![Screenshot 2024-11-04 212119](https://github.com/user-attachments/assets/893af0b2-bfbc-4070-a93e-cd3442d2bb87)
+
 SELECT MIN(singer_salary) FROM song;
+
+![Screenshot 2024-11-04 212142](https://github.com/user-attachments/assets/c8afed68-a9ab-4f5d-9024-b258ce99a02c)
 
 SELECT UCASE(singer_name), singer_salary
 
 FROM song;
 
+![Screenshot 2024-11-04 191339](https://github.com/user-attachments/assets/f4635dd5-7a3d-465d-af49-07202dfb9742)
+
 SELECT singer_name, CHAR_LENGTH(singer_name)
 
 FROM song;
+
+![Screenshot 2024-11-04 191209](https://github.com/user-attachments/assets/55e8f4d1-bedb-4f51-941d-06dca50a0af4)
 
 SELECT singer_name, CONCAT("RS.", singer_salary)
 
 FROM song;
 
+![Screenshot 2024-11-04 191237](https://github.com/user-attachments/assets/ed38f9df-3078-4cc1-a8af-465a81f668fa)
+
 SELECT singer_name, CONCAT("RS.", FORMAT (singer_salary,))
 
 FROM song;
+
+![Screenshot 2024-11-04 191307](https://github.com/user-attachments/assets/9803b08f-257e-4514-a0ae-8a9355222c09)
+
 
 SELECT singer_name, LEFT (genre, 4)
 
 FROM song;
 
+![Screenshot 2024-11-04 191339](https://github.com/user-attachments/assets/224c9e99-c636-4f4a-94c4-6502f62ce471)
 
 
 DATE FORMAT:
 
 ALTER TABLE song ADD COLUMN working_Date DATE;
+
+![Screenshot 2024-11-04 191447](https://github.com/user-attachments/assets/372359de-7587-4648-a28c-7c745e16d671)
 
 UPDATE song
 
@@ -239,13 +264,23 @@ WHERE genre = "Melody";
 
 SELECT NOW();
 
+![Screenshot 2024-11-04 191550](https://github.com/user-attachments/assets/53fa49c2-b9f4-4b91-8cc6-430469187cb4)
+
 SELECT DATE(NOW());
+
+![Screenshot 2024-11-04 191631](https://github.com/user-attachments/assets/6cb619ee-b464-43f1-b9c8-af37e919bb6c)
 
 SELECT CURDATE();
 
+![Screenshot 2024-11-04 191655](https://github.com/user-attachments/assets/e6a7cdd9-d5b1-4573-a1aa-f126ce248c5b)
+
 SELECT DATE_FORMAT(CURDATE(), '%d/%m/%Y');
 
+![Screenshot 2024-11-04 191726](https://github.com/user-attachments/assets/f0015ade-f4f4-423d-9419-c643eccf513c)
+
 SELECT DATEDIFF(CURDATE(), '2020-01-01') DAYS;
+
+![Screenshot 2024-11-04 191754](https://github.com/user-attachments/assets/dee593bd-3b93-4705-b948-a720a7d8dae3)
 
 GROUP BY USING HAVING:
 
@@ -255,11 +290,17 @@ FROM song
 
 GROUP BY genre;
 
+![Screenshot 2024-11-04 191824](https://github.com/user-attachments/assets/e205779a-1a96-410a-8708-8af625eec6ff)
+
+
 SELECT genre, COUNT (singer_id) count
 
 FROM song
 
 GROUP BY genre;
+
+![Screenshot 2024-11-04 191849](https://github.com/user-attachments/assets/ca3110fd-2883-4fe3-8daa-28da82adf58b)
+
 
 SELECT genre, COUNT (song_id) AS count
 
@@ -268,6 +309,8 @@ FROM song
 GROUP BY genre
 
 HAVING COUNT (song_id)>1;
+
+![Screenshot 2024-11-04 191926](https://github.com/user-attachments/assets/3f1da65d-ca26-4eef-b726-d3664b224846)
 
 SELECT genre, COUNT (song_id) AS count
 
@@ -279,6 +322,9 @@ HAVING COUNT (song_id)>1
 
 ORDER BY genre;
 
+![Screenshot 2024-11-04 192039](https://github.com/user-attachments/assets/31054cba-b61e-41e8-b7e0-668b5aa46c00)
+
+
 SELECT genre, COUNT (song_id) AS count
 
 FROM song
@@ -287,7 +333,9 @@ GROUP BY genre
 
 HAVING COUNT (song_id)>1
 
-ORDER BY COUNT(song_id) DESC
+ORDER BY COUNT(song_id) DESC;
+
+![Screenshot 2024-11-04 192039](https://github.com/user-attachments/assets/fc4647a0-9c70-4ae8-8e3b-37f62bc1b8c0)
 
 SELECT genre, COUNT (song_id) AS count
 
@@ -301,6 +349,7 @@ HAVING COUNT (song_id)>1
 
 ORDER BY COUNT (song_id) DESC;
 
+![Screenshot 2024-11-04 192114](https://github.com/user-attachments/assets/d8fa269f-3190-4d99-8baf-d1037fd05942)
 
 
 
@@ -320,12 +369,16 @@ pan VARCHAR(10) UNIQUE,
 
 CHECK (singer_salary>50000));
 
+![Screenshot 2024-11-04 192220](https://github.com/user-attachments/assets/b97ca504-6528-4f70-8ee4-8ebb018a9d26)
+
+
 INSERT INTO song(singer_name, singer_salary) VALUES ('Ramya,1000000);
 
 INSERT INTO song(singer_name,singer_salary) VALUES ('Riya',10000);
 
 SELECT * FROM song;
 
+![Screenshot 2024-11-04 192423](https://github.com/user-attachments/assets/77281a48-6399-4a8d-ab6d-d444cde1fde6)
 
 
 
@@ -341,6 +394,9 @@ branch_id INT PRIMARY KEY AUTO_INCREMENT,
 br_name VARCHAR(30) NOT NULL,
 
 addr VARCHAR(200));
+
+![Screenshot 2024-11-04 192601](https://github.com/user-attachments/assets/b0c71f5f-b532-4581-97d1-db734e8920fa)
+
 
 CREATE TABLE song (
 
@@ -358,6 +414,9 @@ pan VARCHAR(10) UNIQUE,
 
 CONSTRAINT FK_branchId FOREIGN KEY (branch_id) REFERENCES branch (branch_id));
 
+![Screenshot 2024-11-04 192718](https://github.com/user-attachments/assets/6a2a8e2a-ed35-4697-ba58-13c2c8c9b2df)
+
+
 ALTER TABLE song
 
 DROP FOREIGN KEY FK_branchId;
@@ -370,6 +429,8 @@ DROP FOREIGN KEY FK_branchId;
 INDEX:
 
 SHOW INDEX FROM song;
+
+![Screenshot 2024-11-04 192817](https://github.com/user-attachments/assets/461f75da-0623-471f-80fc-907f13f29815)
 
 CREATE INDEX name_index ON song (singer_name);
 
@@ -404,6 +465,8 @@ ON DELETE CASCADE
 
 );
 
+![Screenshot 2024-11-04 193455](https://github.com/user-attachments/assets/7daa6589-c7b2-4ea0-bba0-61b0e5a0a1b5)
+
 CREATE TABLE song2 (
 
 singer_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -422,12 +485,13 @@ ON DELETE SET NULL
 
 );
 
+![Screenshot 2024-11-04 193529](https://github.com/user-attachments/assets/2de64c6b-659a-4482-9bb6-a93905931895)
 
 
 
 JOIN:
 
-CREATE TABLE branch11(
+CREATE TABLE branch(
 
 branch_id INT PRIMARY KEY AUTO_INCREMENT,
 
@@ -435,7 +499,9 @@ br_name VARCHAR(30) NOT NULL,
 
 addr VARCHAR(200));
 
-CREATE TABLE song11 (
+![Screenshot 2024-11-04 193529](https://github.com/user-attachments/assets/a9541680-55bd-4165-8b34-5a9f0879a8b9)
+
+CREATE TABLE song (
 
 singer_id INT PRIMARY KEY AUTO_INCREMENT,
 
@@ -451,9 +517,13 @@ CONSTRAINT FK_branchId FOREIGN KEY(branch_id) REFERENCES branch (branch_id));
 
 SELECT * FROM song;
 
+![Screenshot 2024-11-04 193455](https://github.com/user-attachments/assets/5a7fd279-245b-436a-82c0-ec26a6115f00)
+
 SELECT * FROM branch;
 
-SELECT song.song_id,song.singer_name,song-genre, branch.br_name
+![Screenshot 2024-11-04 194742](https://github.com/user-attachments/assets/c1c2742a-2c53-427c-8f68-99b21387b1c5)
+
+SELECT song.singer_id,song.singer_name,song-genre, branch.br_name
 
 FROM song
 
@@ -463,6 +533,8 @@ ON song.branch_id=branch.branch_id
 
 ORDER BY song_id;
 
+![Screenshot 2024-11-04 194826](https://github.com/user-attachments/assets/2063fccc-ff3a-468d-ab1c-6e48240e06fa)
+
 SELECT song.song_id,song.singer_name,song.genre, branch.br_name
 
 FROM song, branch
@@ -470,6 +542,7 @@ FROM song, branch
 WHERE song.branch_id=branch.branch_id
 
 ORDER BY song_id;
+
 
 SELECT s.song_id,s.singer_name,s.genre,b.br_name
 
@@ -491,6 +564,9 @@ ON song.branch_id=branch.branch_id
 
 ORDER BY song_id;
 
+![Screenshot 2024-11-04 194942](https://github.com/user-attachments/assets/20b7b9bb-0573-458d-92b4-ba1098edc43e)
+
+
 SELECT song.song_id,song.singer_name,song-genre, branch.br_name
 
 FROM song
@@ -500,12 +576,17 @@ LEFT JOIN branch
 ON song.branch_id=branch.branch_id
 
 ORDER BY song_id;
+![Screenshot 2024-11-04 195228](https://github.com/user-attachments/assets/88e9e849-3b54-41a3-b01c-246309a7c1ee)
+
 
 SELECT song.song_id,song.singer_name, song genre, branch.br_name
 
 FROM song
 
 CROSS JOIN branch;
+
+![Screenshot 2024-11-04 195445](https://github.com/user-attachments/assets/65ee68c3-b57e-41cf-a36c-3e3ee23ffa37)
+
 
 SELECT b.br_name,COUNT(s.song_id)
 
@@ -517,11 +598,13 @@ ON b.branch_id = s.branch_id
 
 GROUP BY s.branch_id;
 
+![Screenshot 2024-11-04 195634](https://github.com/user-attachments/assets/16a98b27-32b5-4ad9-b4e3-08569d7cf43c)
 
 
 
 
 WHERE:
+
 
 SELECT * FROM song
 
