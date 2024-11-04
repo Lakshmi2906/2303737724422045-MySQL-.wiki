@@ -44,3 +44,15 @@ WHERE singer_salary BETWEEN 35000 AND 50000
 LIMIT 2;
 SELECT * FROM song
 LIMIT 2;
+
+UPDATE AND DELETE:
+UPDATE song
+SET genre "Folk" =
+WHERE genre = "classical music";
+UPDATE song
+SET genre "carnatic music" =
+WHERE singer_id=101;
+DELETE FROM song;
+DELETE from song
+WHERE singer_id = 102;
+SELECT DISTINCT genre FROM song;
