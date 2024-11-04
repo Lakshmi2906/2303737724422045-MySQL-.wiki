@@ -576,6 +576,7 @@ LEFT JOIN branch
 ON song.branch_id=branch.branch_id
 
 ORDER BY song_id;
+
 ![Screenshot 2024-11-04 195228](https://github.com/user-attachments/assets/88e9e849-3b54-41a3-b01c-246309a7c1ee)
 
 
@@ -614,11 +615,15 @@ FROM branch
 
 WHERE br_name="Chennai");
 
+![Screenshot 2024-11-04 214849](https://github.com/user-attachments/assets/4fcdf098-7072-495d-aa16-7ed4b22697c3)
+
 SELECT * FROM song
 
 WHERE salary (SELECT MIN(singer_salary)
 
 FROM song);
+
+![Screenshot 2024-11-04 200401](https://github.com/user-attachments/assets/4accbf2d-d0be-41c8-91a5-1eba8698e12c)
 
 SELECT branch_id,br_name
 
@@ -630,6 +635,8 @@ WHERE EXISTS
 
 WHERE genre="Melody" AND branch.branch_id = song.branch_id);
 
+![Screenshot 2024-11-04 200458](https://github.com/user-attachments/assets/a301d1ca-23d3-47eb-8cde-13aec3e871e3)
+
 SELECT branch_id,br_name
 
 FROM branch
@@ -640,9 +647,45 @@ WHERE branch_id ANY
 
 WHERE salary>50000);
 
+![Screenshot 2024-11-04 200550](https://github.com/user-attachments/assets/fa936da0-d1a6-4ee9-98e6-e2686d021c7e)
+
 SELECT * FROM song
 
 WHERE branch_id <> ALL (SELECT branch_id FROM branch WHERE br_name IN ("Chennai", "Coimbatore"));
 
 
+![Screenshot 2024-11-04 200614](https://github.com/user-attachments/assets/82ef0390-b169-438e-a796-b82a500f2201)
 
+VIEW:
+
+CREATE VIEW song_br
+
+AS
+
+SELECT song.singer_id,song.singer_name,song.genre,branch.br_name
+
+FROM song
+
+INNER JOIN branch
+
+ON song.branch_id=branch.branch_id
+
+ORDER BY singer_id;
+
+SELECT * FROM song_br; 
+
+![Screenshot 2024-11-04 200720](https://github.com/user-attachments/assets/9061126e-6d1b-4fdc-bdb7-889172b08f42)
+
+DROP VIEW song_br; 
+
+CREATE OR REPLACE VIEW song_br  
+
+AS 
+
+SELECT song.singer_id,song.singer_name,song.genre,branch.br_name
+
+FROM song
+
+INNER JOIN branch
+
+ON song.branch_id=branch.branch_id;
