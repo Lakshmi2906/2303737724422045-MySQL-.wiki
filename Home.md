@@ -89,3 +89,51 @@ WHEN 'classical music' THEN 2
 WHEN 'carnatic music' THEN 3
 
 WHEN 'pop music' THEN 4 ELSE 100 END
+
+
+
+AGGREGATE FUNCTIONS:
+
+SELECT COUNT(*) FROM song;
+
+SELECT AVG(singer_salary) FROM song;
+
+SELECT AVG(singer_salary)
+
+FROM song
+
+WHERE genre="Melody";
+
+SELECT SUM(singer_salary)
+
+FROM song
+
+WHERE genre="classical music";
+
+SELECT * FROM song
+
+WHERE singer_salary = (SELECT MAX(singer_salary)
+
+FROM song);
+
+SELECT MIN(singer_salary) FROM song;
+
+SELECT UCASE(singer_name), singer_salary
+
+FROM song;
+
+SELECT singer_name, CHAR_LENGTH(singer_name)
+
+FROM song;
+
+SELECT singer_name, CONCAT("RS.", singer_salary)
+
+FROM song;
+
+SELECT singer_name, CONCAT("RS.", FORMAT (singer_salary,))
+
+FROM song;
+
+SELECT singer_name, LEFT (genre, 4)
+
+FROM song;
