@@ -303,3 +303,44 @@ DROP INDEX name_index;
 ALTER TABLE song
 
 ADD INDEX(singer_name);
+
+
+
+
+ON DELETE:
+
+CREATE TABLE song1 (
+
+singer_id INT PRIMARY KEY AUTO_INCREMENT,
+
+singer_name VARCHAR(30) NOT NULL,
+
+genre VARCHAR(20),
+
+singer_salary INT,
+
+branch_id INT,
+
+CONSTRAINT FK_branchId FOREIGN KEY (branch_id) REFERENCES branch (branch_id)
+
+ON DELETE CASCADE
+
+);
+
+CREATE TABLE song2 (
+
+singer_id INT PRIMARY KEY AUTO_INCREMENT,
+
+singer_name VARCHAR(30) NOT NULL,
+
+genre VARCHAR(20),
+
+singer_salary INT,
+
+branch_id INT,
+
+CONSTRAINT FK_branchId FOREIGN KEY(branch_id) REFERENCES branch (branch_id)
+
+ON DELETE SET NULL
+
+);
