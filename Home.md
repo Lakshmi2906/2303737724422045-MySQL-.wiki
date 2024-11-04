@@ -1,10 +1,16 @@
 BASIC QUERIES:
 create database music;
+
 drop database music;
+
 drop schema music;
+
 drop schema if exists music;
+
 show databases;
+
 show schemas;
+
 show tables;
 
 
@@ -140,7 +146,7 @@ FROM song;
 
 
 
-GROUP BY:
+DATE FORMAT:
 
 ALTER TABLE song ADD COLUMN working_Date DATE;
 
@@ -164,6 +170,8 @@ SELECT DATE_FORMAT(CURDATE(), '%d/%m/%Y');
 
 SELECT DATEDIFF(CURDATE(), '2020-01-01') DAYS;
 
+GROUP BY USING HAVING:
+
 SELECT genre, FORMAT (AVG(singer_salary),) avg_sal
 
 FROM song
@@ -175,3 +183,50 @@ SELECT genre, COUNT (singer_id) count
 FROM song
 
 GROUP BY genre;
+
+SELECT genre, COUNT (song_id) AS count
+
+FROM song
+
+GROUP BY genre
+
+HAVING COUNT (song_id)>1;
+
+SELECT genre, COUNT (song_id) AS count
+
+FROM song
+
+GROUP BY genre
+
+HAVING COUNT (song_id)>1
+
+ORDER BY genre;
+
+SELECT genre, COUNT (song_id) AS count
+
+FROM song
+
+GROUP BY genre
+
+HAVING COUNT (song_id)>1
+
+ORDER BY COUNT(song_id) DESC
+
+SELECT genre, COUNT (song_id) AS count
+
+FROM song
+
+WHERE singer_salary<50000
+
+GROUP BY genre
+
+HAVING COUNT (song_id)>1
+
+ORDER BY COUNT (song_id) DESC;
+
+
+
+
+
+
+
