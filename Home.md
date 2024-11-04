@@ -344,3 +344,66 @@ CONSTRAINT FK_branchId FOREIGN KEY(branch_id) REFERENCES branch (branch_id)
 ON DELETE SET NULL
 
 );
+
+
+
+
+JOIN:
+
+CREATE TABLE branch11(
+
+branch_id INT PRIMARY KEY AUTO_INCREMENT,
+
+br_name VARCHAR(30) NOT NULL,
+
+addr VARCHAR(200));
+
+CREATE TABLE song11 (
+
+singer_id INT PRIMARY KEY AUTO_INCREMENT,
+
+singer_name VARCHAR(30) NOT NULL,
+
+genre VARCHAR(20) DEFAULT 'unassigned',
+
+singer_salary INT,
+
+branch_id int,
+
+CONSTRAINT FK_branchId FOREIGN KEY(branch_id) REFERENCES branch (branch_id));
+
+SELECT * FROM song;
+
+SELECT * FROM branch;
+
+SELECT song.song_id,song.singer_name,song-genre, branch.br_name
+
+FROM song
+
+INNER JOIN branch
+
+ON song.branch_id=branch.branch_id
+
+ORDER BY song_id;
+
+SELECT song.song_id,song.singer_name,song.genre, branch.br_name
+
+FROM song, branch
+
+WHERE song.branch_id=branch.branch_id
+
+ORDER BY song_id;
+
+SELECT s.song_id,s.singer_name,s.genre,b.br_name
+
+FROM song AS S
+
+INNER JOIN branch AS b
+
+ON s.branch_id=b.branch_id
+
+ORDER BY s.song_id;
+
+SELECT song.song_id,song.singer_name,song-genre, branch.br_name
+
+FROM song
